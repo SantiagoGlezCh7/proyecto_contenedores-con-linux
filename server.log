@@ -1,0 +1,5 @@
+[INFO] Servidor iniciado en el puerto 8000
+Feb 17, 2026 4:09:19 AM sun.net.httpserver.ExchangeImpl sendResponseHeaders
+WARNING: sendResponseHeaders: being invoked with a content length for a HEAD request
+Feb 17, 2026 4:09:19 AM sun.net.httpserver.ExchangeImpl sendResponseHeaders
+WARNING: sendResponseHeaders: being invoked with a content length for a HEAD request

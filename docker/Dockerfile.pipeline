@@ -1,0 +1,21 @@
+# Dockerfile para el Pipeline de Datos
+# Usamos una imagen base de Python slim para tener Python y herramientas básicas
+FROM python:3.9-slim
+
+# Instalar curl para la descarga de datos
+RUN apt-get update && apt-get install -y curl && rm -rf /var/lib/apt/lists/*
+
+# Crear directorio de trabajo
+WORKDIR /app
+
+# Copiar los scripts al contenedor
+COPY scripts/ ./scripts/
+
+# Dar permisos de ejecución
+RUN chmod +x ./scripts/*.sh
+
+# Crear directorio de datos (será montado como volumen)
+RUN mkdir -p /app/data
+
+# Definir el comando por defecto: ejecutar la secuencia de scripts
+CMD ["/bin/bash", "-c", "./scripts/ingesta.sh && ./scripts/limpieza.sh && ./scripts/visualizacion.sh"]

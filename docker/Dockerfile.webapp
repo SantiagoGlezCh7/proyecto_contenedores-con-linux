@@ -1,0 +1,21 @@
+# Dockerfile para la Aplicación Web Java
+# Usamos una imagen JDK ligera
+FROM openjdk:17-slim
+
+# Crear directorio de trabajo
+WORKDIR /app
+
+# Copiar el código fuente
+COPY app/src/ ./app/src/
+COPY app/static/ ./app/static/
+
+# Compilar la aplicación Java
+# Nota: Asumimos que la estructura de paquetes es app.src.SimpleWebServer
+RUN javac app/src/SimpleWebServer.java
+
+# Exponer el puerto 8000
+EXPOSE 8000
+
+# Comando de ejecución
+# Nos aseguramos de ejecutar desde /app para que los paths relativos funcionen
+CMD ["java", "app.src.SimpleWebServer"]
